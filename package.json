@@ -1,0 +1,22 @@
+{
+  "name": "bicycle-rental-seed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "preseed": "npm run build",
+    "seed": "node dist/seed.js",
+    "prebenchmark": "npm run build",
+    "benchmark": "node --test dist/benchmark.test.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.20.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.1",
+    "@types/pg": "^8.15.6",
+    "typescript": "~5.9.3"
+  }
+}

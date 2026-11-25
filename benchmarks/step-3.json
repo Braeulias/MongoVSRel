@@ -1,0 +1,1367 @@
+{
+  "startedAt": "2026-11-25T11:52:06.258Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "availableParallelism": 20,
+    "memoryBytes": 33309560832,
+    "memoryAvailableBytesAtStart": 22403518464
+  },
+  "databases": {
+    "PostgreSQL": {
+      "version": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "writeAcknowledgment": "synchronous_commit=on, fsync=on",
+      "indexes": [
+        "CREATE UNIQUE INDEX bikes_asset_tag_key ON public.bikes USING btree (asset_tag)",
+        "CREATE UNIQUE INDEX bikes_pkey ON public.bikes USING btree (bike_id)",
+        "CREATE INDEX bikes_replaces_bike_id_idx ON public.bikes USING btree (replaces_bike_id)",
+        "CREATE INDEX maintenance_jobs_bike_id_idx ON public.maintenance_jobs USING btree (bike_id)",
+        "CREATE UNIQUE INDEX maintenance_jobs_pkey ON public.maintenance_jobs USING btree (job_id)",
+        "CREATE UNIQUE INDEX mechanics_email_key ON public.mechanics USING btree (email)",
+        "CREATE UNIQUE INDEX mechanics_pkey ON public.mechanics USING btree (mechanic_id)",
+        "CREATE UNIQUE INDEX rental_stations_name_key ON public.rental_stations USING btree (name)",
+        "CREATE UNIQUE INDEX rental_stations_pkey ON public.rental_stations USING btree (station_id)"
+      ]
+    },
+    "MongoDB": {
+      "version": "8.0.38",
+      "writeAcknowledgment": "w=1",
+      "indexes": [
+        "{\"_id\":1}",
+        "{\"runId\":1}"
+      ]
+    }
+  },
+  "sizes": [
+    100,
+    1000,
+    100000
+  ],
+  "repeats": 3,
+  "summary": [
+    {
+      "bikes": 100,
+      "operation": "write",
+      "records": 100,
+      "postgresMedianMs": 28.463958000000048,
+      "mongoMedianMs": 10.86070600000005
+    },
+    {
+      "bikes": 100,
+      "operation": "find-all",
+      "records": 100,
+      "postgresMedianMs": 6.00535200000013,
+      "mongoMedianMs": 9.500359000000003
+    },
+    {
+      "bikes": 100,
+      "operation": "find-filtered",
+      "records": 25,
+      "postgresMedianMs": 3.4977140000000873,
+      "mongoMedianMs": 3.9505979999999
+    },
+    {
+      "bikes": 100,
+      "operation": "find-projected",
+      "records": 25,
+      "postgresMedianMs": 1.1448760000000675,
+      "mongoMedianMs": 2.590823999999884
+    },
+    {
+      "bikes": 100,
+      "operation": "find-sorted",
+      "records": 25,
+      "postgresMedianMs": 1.2665549999999257,
+      "mongoMedianMs": 2.6911740000000464
+    },
+    {
+      "bikes": 100,
+      "operation": "update-filtered",
+      "records": 25,
+      "postgresMedianMs": 2.7216940000000704,
+      "mongoMedianMs": 2.7968720000001213
+    },
+    {
+      "bikes": 100,
+      "operation": "update-all",
+      "records": 100,
+      "postgresMedianMs": 3.5283959999999297,
+      "mongoMedianMs": 3.0675840000000107
+    },
+    {
+      "bikes": 100,
+      "operation": "delete-filtered",
+      "records": 25,
+      "postgresMedianMs": 3.209378000000015,
+      "mongoMedianMs": 2.1369560000000547
+    },
+    {
+      "bikes": 1000,
+      "operation": "write",
+      "records": 1000,
+      "postgresMedianMs": 196.12624700000015,
+      "mongoMedianMs": 51.52485400000023
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-all",
+      "records": 1000,
+      "postgresMedianMs": 35.80706699999996,
+      "mongoMedianMs": 36.11785000000009
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-filtered",
+      "records": 250,
+      "postgresMedianMs": 10.795913000000382,
+      "mongoMedianMs": 12.015789999999924
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-projected",
+      "records": 250,
+      "postgresMedianMs": 1.5894590000002609,
+      "mongoMedianMs": 7.035133999999971
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-sorted",
+      "records": 250,
+      "postgresMedianMs": 2.0384930000000168,
+      "mongoMedianMs": 6.579802999999629
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-filtered",
+      "records": 250,
+      "postgresMedianMs": 25.315665999999965,
+      "mongoMedianMs": 9.67868499999986
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-all",
+      "records": 1000,
+      "postgresMedianMs": 27.449614999999994,
+      "mongoMedianMs": 18.56772000000001
+    },
+    {
+      "bikes": 1000,
+      "operation": "delete-filtered",
+      "records": 250,
+      "postgresMedianMs": 7.09280600000011,
+      "mongoMedianMs": 6.436279999999897
+    },
+    {
+      "bikes": 100000,
+      "operation": "write",
+      "records": 100000,
+      "postgresMedianMs": 21942.135189,
+      "mongoMedianMs": 9832.974423
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-all",
+      "records": 100000,
+      "postgresMedianMs": 6584.372374999999,
+      "mongoMedianMs": 4160.540985
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-filtered",
+      "records": 25000,
+      "postgresMedianMs": 1372.8693799999965,
+      "mongoMedianMs": 951.8606349999973
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-projected",
+      "records": 25000,
+      "postgresMedianMs": 86.50508000000264,
+      "mongoMedianMs": 438.0589629999886
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-sorted",
+      "records": 25000,
+      "postgresMedianMs": 103.23487299997942,
+      "mongoMedianMs": 421.7704709999962
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-filtered",
+      "records": 25000,
+      "postgresMedianMs": 2182.274212999997,
+      "mongoMedianMs": 964.885615999985
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-all",
+      "records": 100000,
+      "postgresMedianMs": 5775.6452109999955,
+      "mongoMedianMs": 4439.543617999996
+    },
+    {
+      "bikes": 100000,
+      "operation": "delete-filtered",
+      "records": 25000,
+      "postgresMedianMs": 755.7831280000391,
+      "mongoMedianMs": 729.2811430000002
+    }
+  ],
+  "samples": [
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 32.24518800000004,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 19.02712900000006,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 6.958129999999983,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 12.00937900000008,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.4977140000000873,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 3.9505979999999,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.1448760000000675,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 2.8298919999999725,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 1.5125170000000026,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 3.345829999999978,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.0971850000000813,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 4.5315389999999525,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 3.22194300000001,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 3.0675840000000107,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.209378000000015,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 2.1369560000000547,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 10.86070600000005,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 28.463958000000048,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 9.500359000000003,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 5.285774999999944,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 3.203512000000046,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.7004089999999223,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 2.1127799999999297,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.0683370000000423,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 2.3943269999999757,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 0.9674890000000005,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 1.7587230000000318,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.1269210000000385,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 2.884237999999982,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 3.5283959999999297,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 1.827152999999953,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.8395980000000236,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 20.061669999999935,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 9.664031999999906,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 6.00535200000013,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 5.938456000000087,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.6313900000000103,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 4.478556000000026,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.1748640000000705,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 2.590823999999884,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 1.2665549999999257,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 2.6911740000000464,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.7216940000000704,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 2.7968720000001213,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 3.779467000000068,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 4.216298000000052,
+      "records": 100
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.423477000000048,
+      "records": 25
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 3.084735000000137,
+      "records": 25
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 94.23402999999985,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 251.4086769999999,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 62.47384899999997,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 35.80706699999996,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 14.79308200000014,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 12.271278000000166,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 7.035133999999971,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.9447319999999308,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 8.368675999999823,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 2.2452729999999974,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 12.214512000000013,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 25.315665999999965,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 24.34322199999997,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 47.92600999999968,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 7.190180000000055,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 8.70788999999968,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 196.12624700000015,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 51.52485400000023,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 27.16709499999979,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 36.11785000000009,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 9.227652999999918,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 9.27661500000022,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.3706199999996898,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 7.056544999999915,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 1.7406710000000203,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 5.580834999999752,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 26.005818999999974,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 6.062409000000116,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 24.868319000000156,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 16.417865999999776,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 7.09280600000011,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 6.093937000000096,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 47.94035299999996,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 149.13637700000027,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 23.52963299999965,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 36.590858000000026,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 12.015789999999924,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 10.795913000000382,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 5.752836000000116,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.5894590000002609,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 6.579802999999629,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 2.0384930000000168,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 9.67868499999986,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 14.922647999999754,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 18.56772000000001,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 27.449614999999994,
+      "records": 1000
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 6.436279999999897,
+      "records": 250
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 6.941718000000037,
+      "records": 250
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 21942.135189,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 9832.974423,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 6584.372374999999,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 4160.540985,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1372.8693799999965,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 951.8606349999973,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 133.7495689999996,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 758.6266870000036,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 102.45847499999945,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 406.87211700000626,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2182.274212999997,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 625.3063920000059,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 6577.376407000003,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 4439.543617999996,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 981.8497539999953,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 1083.7414839999983,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 10477.792050999997,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 43213.965734,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 7476.594578999997,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 6969.867015999975,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 1272.1960360000085,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2150.9416940000083,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 438.0589629999886,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 33.661856999999145,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 431.492476000014,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 103.23487299997942,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 1000.4926340000238,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2521.875228000019,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 6011.368995999976,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 5775.6452109999955,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 353.9133730000176,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 470.6581020000158,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 19548.329488000018,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 6192.735447000014,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 4230.162280000019,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 3538.4952079999784,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1235.0601780000143,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 886.4341430000204,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 86.50508000000264,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 277.74333200001274,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 124.52587099999073,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 421.7704709999962,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1473.9404240000003,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 964.885615999985,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 5706.6202930000145,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 2143.4711380000226,
+      "records": 100000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 755.7831280000391,
+      "records": 25000
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 729.2811430000002,
+      "records": 25000
+    }
+  ]
+}
