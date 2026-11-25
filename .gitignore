@@ -3,3 +3,4 @@
 .env
 .env.*
 /benchmark-results.json
+/k6-results*.json

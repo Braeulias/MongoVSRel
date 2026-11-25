@@ -8,7 +8,9 @@
     "preseed": "npm run build",
     "seed": "node dist/seed.js",
     "prebenchmark": "npm run build",
-    "benchmark": "node --test dist/benchmark.test.js"
+    "benchmark": "node --test dist/benchmark.test.js",
+    "prebenchmark:k6": "npm run build",
+    "benchmark:k6": "node dist/k6-benchmark.js"
   },
   "dependencies": {
     "mongodb": "^6.20.0",

@@ -35,7 +35,7 @@ export function* generateBikeDocuments(runId: string, data: SeedData) {
   }
 }
 
-type BikeDocument = ReturnType<typeof generateBikeDocuments> extends Generator<infer Document>
+export type BikeDocument = ReturnType<typeof generateBikeDocuments> extends Generator<infer Document>
   ? Document
   : never;
 
