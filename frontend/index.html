@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fahrradlab</title>
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/lab.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">F</span> Fahrradlab</div>
+    <nav aria-label="Ansicht">
+      <button type="button" class="tab" data-view="inventory" aria-pressed="true">Fahrräder</button>
+      <button type="button" class="tab" data-view="benchmarks" aria-pressed="false">Benchmarks</button>
+    </nav>
+  </header>
+  <main>
+    <section id="inventory">
+      <div class="heading"><div><h1>Fahrräder</h1><p>Bestand und Wartungen in MongoDB</p></div><button id="new-bike" class="primary">Fahrrad anlegen</button></div>
+      <div class="inventory">
+        <section class="panel">
+          <div class="panel-head"><h2>Bestand</h2><label>Typ
+            <select id="type-filter"><option value="">Alle Typen</option><option>City</option><option>Trekking</option><option>Mountain</option><option>Electric</option></select>
+          </label></div>
+          <div id="bike-list" class="bike-list"></div>
+          <button type="button" id="more-bikes" class="more" hidden>Weitere laden</button>
+        </section>
+        <section class="panel editor">
+          <h2 id="editor-title">Fahrraddetails</h2>
+          <p id="inventory-status" class="status" role="status">Wähle ein Fahrrad aus.</p>
+          <form id="bike-editor" hidden>
+            <label>Modellname<input id="model-name" maxlength="100" required></label>
+            <label>Fahrradtyp<select id="bike-type"><option>City</option><option>Trekking</option><option>Mountain</option><option>Electric</option></select></label>
+            <label class="inline"><input id="available" type="checkbox" checked> Verfügbar</label>
+            <div class="actions"><button type="submit" class="primary">Speichern</button><button type="button" id="delete-bike" class="danger">Löschen</button></div>
+          </form>
+          <div id="bike-details"></div>
+        </section>
+      </div>
+    </section>
+    <section id="benchmarks" hidden>
+      <div class="heading"><div><h1>Benchmarks</h1><p>CRUD-Laufzeiten in temporären Testdatenbanken</p></div></div>
+      <section class="panel run-panel">
+        <form id="benchmark-form">
+          <label>Variante<select id="benchmark-mode">
+            <option value="crud">CRUD · PostgreSQL und MongoDB</option>
+            <option value="index">MongoDB · mit und ohne Index</option>
+            <option value="aggregation">Aggregation · Stationen</option>
+            <option value="validation">MongoDB · JSON Schema</option>
+            <option value="referencing">CRUD · eingebettet und referenziert</option>
+            <option value="cloud">CRUD · lokal und Cloud</option>
+          </select></label>
+          <label>Fahrräder<select id="benchmark-size"><option>10</option><option selected>100</option><option>1000</option><option>100000</option></select></label>
+          <label>Wiederholungen<select id="benchmark-repeats"><option>1</option><option selected>3</option></select></label>
+          <button id="run-benchmark" class="primary">Benchmark starten</button>
+        </form>
+        <p id="benchmark-status" class="status" role="status"></p>
+      </section>
+      <section class="panel results" id="benchmark-result" hidden>
+        <div class="panel-head"><h2>Laufzeiten</h2><button id="download-report">JSON herunterladen</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Fahrräder</th><th>Operation</th><th>Backend oder Modus</th><th>Median (ms)</th></tr></thead><tbody id="benchmark-rows"></tbody></table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -4,3 +4,8 @@
 .env.*
 /benchmark-results.json
 /k6-results*.json
+/benchmark-index-results*.json
+/benchmark-aggregation-results*.json
+/benchmark-validation-results*.json
+/benchmark-referencing-results*.json
+/benchmark-cloud-results*.json

@@ -10,7 +10,19 @@
     "prebenchmark": "npm run build",
     "benchmark": "node --test dist/benchmark.test.js",
     "prebenchmark:k6": "npm run build",
-    "benchmark:k6": "node dist/k6-benchmark.js"
+    "benchmark:k6": "node dist/k6-benchmark.js",
+    "prebenchmark:index": "npm run build",
+    "benchmark:index": "node dist/benchmark-bonus.js index",
+    "prebenchmark:aggregation": "npm run build",
+    "benchmark:aggregation": "node dist/benchmark-bonus.js aggregation",
+    "prebenchmark:validation": "npm run build",
+    "benchmark:validation": "node dist/benchmark-bonus.js validation",
+    "prebenchmark:referencing": "npm run build",
+    "benchmark:referencing": "node dist/model-benchmarks.js referencing",
+    "prebenchmark:cloud": "npm run build",
+    "benchmark:cloud": "node dist/model-benchmarks.js cloud",
+    "prelab": "npm run build",
+    "lab": "node dist/lab-server.js"
   },
   "dependencies": {
     "mongodb": "^6.20.0",

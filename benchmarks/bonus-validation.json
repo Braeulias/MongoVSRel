@@ -1,0 +1,131 @@
+{
+  "mode": "validation",
+  "startedAt": "2026-11-27T12:18:20.823Z",
+  "sizes": [
+    100,
+    1000,
+    100000
+  ],
+  "repeats": 3,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "parallelism": 20
+  },
+  "database": {
+    "version": "8.0.38",
+    "writeAcknowledgment": "w=1",
+    "indexes": [
+      "{\"_id\":1}",
+      "{\"runId\":1}"
+    ]
+  },
+  "validationLevels": {
+    "without": "off",
+    "with": "strict"
+  },
+  "validationAction": "error",
+  "checks": {
+    "validInsertAccepted": true,
+    "rejected": [
+      {
+        "name": "Station fehlt",
+        "operation": "insert",
+        "code": 121
+      },
+      {
+        "name": "Stationskapazität ist 0",
+        "operation": "insert",
+        "code": 121
+      },
+      {
+        "name": "Servicezeitpunkt ist ein String",
+        "operation": "insert",
+        "code": 121
+      },
+      {
+        "name": "Nur zwei Wartungen",
+        "operation": "insert",
+        "code": 121
+      },
+      {
+        "name": "Ungültiger Fahrradtyp",
+        "operation": "insert",
+        "code": 121
+      },
+      {
+        "name": "Anschaffungsdatum hat falsches Format",
+        "operation": "insert",
+        "code": 121
+      },
+      {
+        "name": "Verfügbarkeit ist ein String",
+        "operation": "update",
+        "code": 121
+      }
+    ],
+    "invalidInsertAcceptedWithValidationOff": true
+  },
+  "results": [
+    {
+      "bikes": 100,
+      "jobs": 300,
+      "withoutValidation": {
+        "medianMs": 3.613438000000002,
+        "timingsMs": [
+          5.780229999999989,
+          2.680474000000004,
+          3.613438000000002
+        ]
+      },
+      "withValidation": {
+        "medianMs": 3.7347489999999937,
+        "timingsMs": [
+          4.027228000000008,
+          3.7347489999999937,
+          3.5388289999999927
+        ]
+      }
+    },
+    {
+      "bikes": 1000,
+      "jobs": 3000,
+      "withoutValidation": {
+        "medianMs": 17.290580999999975,
+        "timingsMs": [
+          17.290580999999975,
+          17.309371,
+          15.889433999999994
+        ]
+      },
+      "withValidation": {
+        "medianMs": 22.105264999999974,
+        "timingsMs": [
+          27.270308,
+          21.66877999999997,
+          22.105264999999974
+        ]
+      }
+    },
+    {
+      "bikes": 100000,
+      "jobs": 300000,
+      "withoutValidation": {
+        "medianMs": 1558.4884699999993,
+        "timingsMs": [
+          1588.1315849999999,
+          1558.4884699999993,
+          1528.128952000001
+        ]
+      },
+      "withValidation": {
+        "medianMs": 2105.1455889999997,
+        "timingsMs": [
+          2087.6906150000004,
+          2105.1455889999997,
+          2116.775899
+        ]
+      }
+    }
+  ]
+}

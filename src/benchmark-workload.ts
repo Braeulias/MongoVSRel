@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { performance } from "node:perf_hooks";
-import type { BenchmarkDatabase, BikeDetails, BikeProjection, FixtureState, ReadMode } from "./benchmark-databases.js";
+import type { CrudBenchmarkDatabase, BikeDetails, BikeProjection, FixtureState, ReadMode } from "./benchmark-databases.js";
 import { generateSeed, isBikeCount } from "./generator.js";
 
 const readModes = ["all", "filtered", "projected", "sorted"] as const;
@@ -10,7 +10,7 @@ export const operations = [
   "update-filtered", "update-all", "delete-filtered",
 ] as const;
 type Operation = typeof operations[number];
-export type Backend = BenchmarkDatabase["name"];
+export type Backend = CrudBenchmarkDatabase["name"];
 
 export interface Sample {
   bikes: number;
@@ -21,9 +21,9 @@ export interface Sample {
   records: number;
 }
 
-const lexicalCompare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+export const lexicalCompare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 
-function readDigest(rows: BikeProjection[], mode: ReadMode) {
+export function readDigest(rows: BikeProjection[], mode: ReadMode) {
   if (mode === "sorted") {
     for (let i = 1; i < rows.length; i++) {
       const previous = rows[i - 1];
@@ -72,6 +72,12 @@ export async function elapsed<T>(operation: () => Promise<T>) {
   return { result, ms: performance.now() - start };
 }
 
+export function median(values: number[]) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
+}
+
 export function benchmarkSettings(env: NodeJS.ProcessEnv) {
   const { BENCH_SIZES = "100,1000,100000", BENCH_REPEATS = "3" } = env;
   const sizes = BENCH_SIZES.split(",").map(Number);
@@ -81,11 +87,11 @@ export function benchmarkSettings(env: NodeJS.ProcessEnv) {
   return { sizes, repeats };
 }
 
-export async function runCrudPair(count: number, repetition: number, backends: BenchmarkDatabase[]) {
+export async function runCrudPair(count: number, repetition: number, backends: CrudBenchmarkDatabase[]) {
   const baseline = expectedState(count);
   const samples: Sample[] = [];
   const runId = randomUUID().replaceAll("-", "");
-  const record = (backend: BenchmarkDatabase, operation: Operation, ms: number, records: number) =>
+  const record = (backend: CrudBenchmarkDatabase, operation: Operation, ms: number, records: number) =>
     samples.push({ bikes: count, repetition, operation, backend: backend.name, ms, records });
 
   for (const backend of backends) {

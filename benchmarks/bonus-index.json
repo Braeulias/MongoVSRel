@@ -1,0 +1,179 @@
+{
+  "mode": "index",
+  "startedAt": "2026-11-25T14:04:00.216Z",
+  "sizes": [
+    100,
+    1000,
+    100000
+  ],
+  "repeats": 3,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "parallelism": 20
+  },
+  "database": {
+    "version": "8.0.38",
+    "writeAcknowledgment": "w=1",
+    "indexes": [
+      "{\"_id\":1}",
+      "{\"runId\":1}"
+    ]
+  },
+  "query": {
+    "filter": {
+      "bikeType": "Electric"
+    },
+    "projection": [
+      "assetTag",
+      "modelName",
+      "acquiredOn"
+    ],
+    "sort": {
+      "acquiredOn": 1,
+      "assetTag": 1
+    }
+  },
+  "addedIndex": {
+    "name": "bike_type_acquired_on_asset_tag",
+    "keys": {
+      "bikeType": 1,
+      "acquiredOn": 1,
+      "assetTag": 1
+    }
+  },
+  "results": [
+    {
+      "bikes": 100,
+      "returned": 25,
+      "withoutIndex": {
+        "medianMs": 2.4691680000000247,
+        "timingsMs": [
+          2.9520009999999957,
+          2.4691680000000247,
+          1.533331999999973
+        ],
+        "plan": {
+          "stages": [
+            "SORT",
+            "PROJECTION_SIMPLE",
+            "COLLSCAN"
+          ],
+          "indexesUsed": [],
+          "documentsExamined": 100,
+          "keysExamined": 0,
+          "returned": 25
+        }
+      },
+      "withIndex": {
+        "medianMs": 2.8217600000000402,
+        "timingsMs": [
+          2.414336999999989,
+          3.0263949999999795,
+          2.8217600000000402
+        ],
+        "plan": {
+          "stages": [
+            "PROJECTION_SIMPLE",
+            "FETCH",
+            "IXSCAN"
+          ],
+          "indexesUsed": [
+            "bike_type_acquired_on_asset_tag"
+          ],
+          "documentsExamined": 25,
+          "keysExamined": 25,
+          "returned": 25
+        }
+      }
+    },
+    {
+      "bikes": 1000,
+      "returned": 250,
+      "withoutIndex": {
+        "medianMs": 6.382560000000012,
+        "timingsMs": [
+          7.217775999999958,
+          6.382560000000012,
+          4.517518000000052
+        ],
+        "plan": {
+          "stages": [
+            "SORT",
+            "PROJECTION_SIMPLE",
+            "COLLSCAN"
+          ],
+          "indexesUsed": [],
+          "documentsExamined": 1000,
+          "keysExamined": 0,
+          "returned": 250
+        }
+      },
+      "withIndex": {
+        "medianMs": 4.449178000000018,
+        "timingsMs": [
+          4.227619000000004,
+          5.081391000000053,
+          4.449178000000018
+        ],
+        "plan": {
+          "stages": [
+            "PROJECTION_SIMPLE",
+            "FETCH",
+            "IXSCAN"
+          ],
+          "indexesUsed": [
+            "bike_type_acquired_on_asset_tag"
+          ],
+          "documentsExamined": 250,
+          "keysExamined": 250,
+          "returned": 250
+        }
+      }
+    },
+    {
+      "bikes": 100000,
+      "returned": 25000,
+      "withoutIndex": {
+        "medianMs": 245.45399599999928,
+        "timingsMs": [
+          231.46657700000014,
+          245.45399599999928,
+          276.07542600000033
+        ],
+        "plan": {
+          "stages": [
+            "SORT",
+            "PROJECTION_SIMPLE",
+            "COLLSCAN"
+          ],
+          "indexesUsed": [],
+          "documentsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 25000
+        }
+      },
+      "withIndex": {
+        "medianMs": 165.06406400000014,
+        "timingsMs": [
+          165.06406400000014,
+          165.58862799999952,
+          149.2441000000008
+        ],
+        "plan": {
+          "stages": [
+            "PROJECTION_SIMPLE",
+            "FETCH",
+            "IXSCAN"
+          ],
+          "indexesUsed": [
+            "bike_type_acquired_on_asset_tag"
+          ],
+          "documentsExamined": 25000,
+          "keysExamined": 25000,
+          "returned": 25000
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "mode": "aggregation",
+  "startedAt": "2026-11-25T14:04:12.505Z",
+  "sizes": [
+    100,
+    1000,
+    100000
+  ],
+  "repeats": 3,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "parallelism": 20
+  },
+  "databases": {
+    "PostgreSQL": {
+      "version": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "writeAcknowledgment": "synchronous_commit=on, fsync=on",
+      "indexes": [
+        "CREATE UNIQUE INDEX bikes_asset_tag_key ON public.bikes USING btree (asset_tag)",
+        "CREATE UNIQUE INDEX bikes_pkey ON public.bikes USING btree (bike_id)",
+        "CREATE INDEX bikes_replaces_bike_id_idx ON public.bikes USING btree (replaces_bike_id)",
+        "CREATE INDEX maintenance_jobs_bike_id_idx ON public.maintenance_jobs USING btree (bike_id)",
+        "CREATE UNIQUE INDEX maintenance_jobs_pkey ON public.maintenance_jobs USING btree (job_id)",
+        "CREATE UNIQUE INDEX mechanics_email_key ON public.mechanics USING btree (email)",
+        "CREATE UNIQUE INDEX mechanics_pkey ON public.mechanics USING btree (mechanic_id)",
+        "CREATE UNIQUE INDEX rental_stations_name_key ON public.rental_stations USING btree (name)",
+        "CREATE UNIQUE INDEX rental_stations_pkey ON public.rental_stations USING btree (station_id)"
+      ]
+    },
+    "MongoDB": {
+      "version": "8.0.38",
+      "writeAcknowledgment": "w=1",
+      "indexes": [
+        "{\"_id\":1}",
+        "{\"runId\":1}"
+      ]
+    }
+  },
+  "query": "Fahrräder und Wartungen pro Station zählen",
+  "results": [
+    {
+      "bikes": 100,
+      "stations": [
+        {
+          "station": "Hauptbahnhof",
+          "bikes": 25,
+          "jobs": 75
+        },
+        {
+          "station": "Karlsplatz",
+          "bikes": 25,
+          "jobs": 75
+        },
+        {
+          "station": "Praterstern",
+          "bikes": 25,
+          "jobs": 75
+        },
+        {
+          "station": "Westbahnhof",
+          "bikes": 25,
+          "jobs": 75
+        }
+      ],
+      "postgres": {
+        "medianMs": 1.7933890000000474,
+        "timingsMs": [
+          1.7933890000000474,
+          1.9243060000000014,
+          1.510499999999979
+        ]
+      },
+      "mongo": {
+        "medianMs": 3.96397300000001,
+        "timingsMs": [
+          4.161838999999986,
+          3.96397300000001,
+          2.795502000000056
+        ]
+      }
+    },
+    {
+      "bikes": 1000,
+      "stations": [
+        {
+          "station": "Hauptbahnhof",
+          "bikes": 250,
+          "jobs": 750
+        },
+        {
+          "station": "Karlsplatz",
+          "bikes": 250,
+          "jobs": 750
+        },
+        {
+          "station": "Praterstern",
+          "bikes": 250,
+          "jobs": 750
+        },
+        {
+          "station": "Westbahnhof",
+          "bikes": 250,
+          "jobs": 750
+        }
+      ],
+      "postgres": {
+        "medianMs": 6.542139000000134,
+        "timingsMs": [
+          7.008886999999959,
+          6.456667000000152,
+          6.542139000000134
+        ]
+      },
+      "mongo": {
+        "medianMs": 8.251009000000067,
+        "timingsMs": [
+          8.251009000000067,
+          8.90986399999997,
+          8.019111000000066
+        ]
+      }
+    },
+    {
+      "bikes": 100000,
+      "stations": [
+        {
+          "station": "Hauptbahnhof",
+          "bikes": 25000,
+          "jobs": 75000
+        },
+        {
+          "station": "Karlsplatz",
+          "bikes": 25000,
+          "jobs": 75000
+        },
+        {
+          "station": "Praterstern",
+          "bikes": 25000,
+          "jobs": 75000
+        },
+        {
+          "station": "Westbahnhof",
+          "bikes": 25000,
+          "jobs": 75000
+        }
+      ],
+      "postgres": {
+        "medianMs": 492.9891979999993,
+        "timingsMs": [
+          650.8973499999993,
+          425.0161220000009,
+          492.9891979999993
+        ]
+      },
+      "mongo": {
+        "medianMs": 407.265545000002,
+        "timingsMs": [
+          407.265545000002,
+          404.22219100000075,
+          448.9796239999996
+        ]
+      }
+    }
+  ]
+}

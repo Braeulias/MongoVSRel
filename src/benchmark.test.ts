@@ -4,13 +4,7 @@ import { writeFile } from "node:fs/promises";
 import { availableParallelism, cpus, freemem, totalmem } from "node:os";
 import test from "node:test";
 import { benchmarkMongo, benchmarkPostgres } from "./benchmark-databases.js";
-import { benchmarkSettings, operations, runCrudPair, type Backend, type Sample } from "./benchmark-workload.js";
-
-function median(values: number[]) {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
-}
+import { benchmarkSettings, median, operations, runCrudPair, type Backend, type Sample } from "./benchmark-workload.js";
 
 test("PostgreSQL und MongoDB · CRUD und Laufzeiten", async (t) => {
   const { DATABASE_URL, MONGODB_URI, BENCH_REPORT = "benchmark-results.json" } = process.env;

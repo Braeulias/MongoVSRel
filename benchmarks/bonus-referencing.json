@@ -1,0 +1,2578 @@
+{
+  "mode": "referencing",
+  "startedAt": "2026-12-01T22:16:01.419Z",
+  "sizes": [
+    100,
+    1000,
+    100000
+  ],
+  "repeats": 3,
+  "node": "v24.22.3",
+  "databases": [
+    {
+      "location": "Lokal",
+      "backend": "PostgreSQL",
+      "version": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "writeAcknowledgment": "synchronous_commit=on, fsync=on",
+      "indexes": [
+        "CREATE UNIQUE INDEX bikes_asset_tag_key ON public.bikes USING btree (asset_tag)",
+        "CREATE UNIQUE INDEX bikes_pkey ON public.bikes USING btree (bike_id)",
+        "CREATE INDEX bikes_replaces_bike_id_idx ON public.bikes USING btree (replaces_bike_id)",
+        "CREATE INDEX maintenance_jobs_bike_id_idx ON public.maintenance_jobs USING btree (bike_id)",
+        "CREATE UNIQUE INDEX maintenance_jobs_pkey ON public.maintenance_jobs USING btree (job_id)",
+        "CREATE UNIQUE INDEX mechanics_email_key ON public.mechanics USING btree (email)",
+        "CREATE UNIQUE INDEX mechanics_pkey ON public.mechanics USING btree (mechanic_id)",
+        "CREATE UNIQUE INDEX rental_stations_name_key ON public.rental_stations USING btree (name)",
+        "CREATE UNIQUE INDEX rental_stations_pkey ON public.rental_stations USING btree (station_id)"
+      ]
+    },
+    {
+      "location": "Lokal",
+      "backend": "MongoDB",
+      "version": "8.0.38",
+      "writeAcknowledgment": "w=1",
+      "indexes": [
+        "{\"_id\":1}",
+        "{\"runId\":1}"
+      ]
+    },
+    {
+      "location": "Lokal",
+      "backend": "MongoDB (Referenzen)",
+      "version": "8.0.38",
+      "writeAcknowledgment": "w=1",
+      "indexes": [
+        "bikes {\"_id\":1}",
+        "bikes {\"runId\":1}",
+        "stations {\"_id\":1}",
+        "mechanics {\"_id\":1}",
+        "maintenanceJobs {\"_id\":1}",
+        "maintenanceJobs {\"bikeId\":1}"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "bikes": 100,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 9.624372999999991
+    },
+    {
+      "bikes": 100,
+      "operation": "write",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 3.836187999999993
+    },
+    {
+      "bikes": 100,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 4.549273000000028
+    },
+    {
+      "bikes": 100,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 2.162216000000001
+    },
+    {
+      "bikes": 100,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 4.3053919999999835
+    },
+    {
+      "bikes": 100,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 22.480394999999987
+    },
+    {
+      "bikes": 100,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 1.064491999999973
+    },
+    {
+      "bikes": 100,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 1.1918660000000045
+    },
+    {
+      "bikes": 100,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 6.095660000000009
+    },
+    {
+      "bikes": 100,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.41422399999999016
+    },
+    {
+      "bikes": 100,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.8468790000000013
+    },
+    {
+      "bikes": 100,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.5968540000000075
+    },
+    {
+      "bikes": 100,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.5910430000000133
+    },
+    {
+      "bikes": 100,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 1.0436779999999999
+    },
+    {
+      "bikes": 100,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.7783830000000194
+    },
+    {
+      "bikes": 100,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 2.121550999999954
+    },
+    {
+      "bikes": 100,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 1.0506399999999871
+    },
+    {
+      "bikes": 100,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.7774489999999901
+    },
+    {
+      "bikes": 100,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 1.9502560000000244
+    },
+    {
+      "bikes": 100,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 1.1540519999999788
+    },
+    {
+      "bikes": 100,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 100,
+      "medianMs": 1.2220700000000306
+    },
+    {
+      "bikes": 100,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 2.307842999999991
+    },
+    {
+      "bikes": 100,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 0.933764999999994
+    },
+    {
+      "bikes": 100,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25,
+      "medianMs": 4.2603129999999965
+    },
+    {
+      "bikes": 1000,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 57.95405600000004
+    },
+    {
+      "bikes": 1000,
+      "operation": "write",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 18.85641200000009
+    },
+    {
+      "bikes": 1000,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 27.187692999999967
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 10.022821000000022
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 11.088743000000022
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 177.82759099999998
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 3.1532680000000255
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 3.2950089999999363
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 47.55012500000021
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 0.787119999999959
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 1.8768370000000232
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 1.582002999999986
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 0.7767289999999321
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 2.9366280000001552
+    },
+    {
+      "bikes": 1000,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 2.2745639999998275
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 4.336902000000009
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 2.312269000000015
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 2.582883000000038
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 9.806436000000076
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 6.420791000000008
+    },
+    {
+      "bikes": 1000,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 1000,
+      "medianMs": 6.090076999999837
+    },
+    {
+      "bikes": 1000,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 3.5365209999999934
+    },
+    {
+      "bikes": 1000,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 2.178019000000404
+    },
+    {
+      "bikes": 1000,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 250,
+      "medianMs": 8.979706000000078
+    },
+    {
+      "bikes": 100000,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 5511.542530999999
+    },
+    {
+      "bikes": 100000,
+      "operation": "write",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 1660.9038440000004
+    },
+    {
+      "bikes": 100000,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 2586.9356960000005
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 1026.3033349999969
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 819.8300049999962
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 17968.120567000005
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 283.2680839999812
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 233.22648299999128
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 4648.874516000011
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 15.436237999994773
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 83.90573900000891
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 75.46903300000122
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 23.252677999989828
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 126.0358600000036
+    },
+    {
+      "bikes": 100000,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 125.43105399998603
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 408.39934799999173
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 180.4540669999842
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 174.21026500000153
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 1104.9447060000093
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 576.3141639999958
+    },
+    {
+      "bikes": 100000,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 100000,
+      "medianMs": 559.0068680000113
+    },
+    {
+      "bikes": 100000,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 184.5662350000057
+    },
+    {
+      "bikes": 100000,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 173.827105999997
+    },
+    {
+      "bikes": 100000,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "location": "Lokal",
+      "records": 25000,
+      "medianMs": 771.2622940000147
+    }
+  ],
+  "samples": [
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 12.654843999999997,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 6.853875000000016,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 6.591778000000005,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 2.162216000000001,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 4.651813000000004,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 22.480394999999987,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1.0704150000000254,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 1.1918660000000045,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 6.848811000000012,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 0.6355140000000006,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 1.10686800000002,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.5846460000000206,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 0.5910430000000133,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 1.0436779999999999,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.824389999999994,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.121550999999954,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 2.1946159999999963,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.7774489999999901,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 1.8691239999999993,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 1.1327660000000037,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.2220700000000306,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.307842999999991,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 0.933764999999994,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4.288049000000001,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 3.836187999999993,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4.549273000000028,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 9.050706999999989,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 4.3053919999999835,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 24.55418800000001,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 2.5053089999999543,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 1.5804449999999974,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 6.095660000000009,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1.064491999999973,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 0.8468790000000013,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.5968540000000075,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 0.40944899999999507,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 0.9040079999999762,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.7783830000000194,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 0.3535739999999805,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 1.0506399999999871,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.1512010000000146,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1.8462049999999977,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 1.1540519999999788,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.9425110000000245,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 1.9502560000000244,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 0.8109799999999723,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2.114824999999996,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1.4055590000000393,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4.313001999999983,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 9.624372999999991,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 2.330003999999974,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 19.27048099999996,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 2.1043060000000082,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 1.983920000000012,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 5.76006000000001,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 1.0080399999999372,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 0.9655860000000303,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.6303730000000769,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 0.41422399999999016,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 0.6048409999999649,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.7744999999999891,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 0.7283779999999069,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 1.201469999999972,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 0.7572759999999334,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.4225640000000794,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 0.7815489999999272,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.180533999999966,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 2.550281000000041,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 1.4671410000000833,
+      "records": 100,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4.2603129999999965,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.3693569999999227,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 1.4495510000000422,
+      "records": 25,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 24.175167999999985,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 27.187692999999967,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 57.95405600000004,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 13.916823000000022,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 166.3649240000001,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 10.788280999999984,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 4.110331999999971,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 43.28143899999998,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.1532680000000255,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 1.8619869999999992,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.5054700000000594,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 1.0864200000000892,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 1.7483109999999442,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.364620000000059,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 0.6068460000000186,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 2.3813220000000683,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2.582883000000038,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 4.336902000000009,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 6.334430999999995,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 6.041994000000045,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 10.014351999999917,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 2.1289449999999306,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 8.822014000000081,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.5365209999999934,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 29.19679300000007,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 54.55383200000006,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 16.608052999999927,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 177.9140849999999,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 9.969458000000031,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 10.89776199999983,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 48.4666830000001,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 2.88642300000015,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 3.118757000000187,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2.3995380000001205,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 0.787119999999959,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 2.199809999999843,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2.2745639999998275,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 0.7767289999999321,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 2.9366280000001552,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2.2332799999999224,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 4.055616999999984,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 2.312269000000015,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 6.796059999999898,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 9.806436000000076,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 6.420791000000008,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 8.979706000000078,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 5.460708000000068,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 2.4986739999999372,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 59.24823500000002,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 18.85641200000009,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 27.186703999999963,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 10.022821000000022,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 11.088743000000022,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 177.82759099999998,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.7638899999999467,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 3.2950089999999363,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 47.55012500000021,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 0.6753820000001269,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 1.8768370000000232,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 1.582002999999986,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 1.7065600000000813,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 3.282564000000093,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 3.2280719999998837,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 12.308669000000009,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 2.2653110000001107,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2.7474170000000413,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 9.23668600000019,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 6.688882999999805,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 6.090076999999837,
+      "records": 1000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 3.4268580000002657,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 2.178019000000404,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 1000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 9.403243000000202,
+      "records": 250,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2564.431922,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 5322.012425,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 1562.3942200000001,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 17618.634077,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 1010.326520999999,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 816.1080529999999,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4470.103832000001,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 270.93596800000523,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 221.59203100000013,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 75.46903300000122,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 13.471366999998281,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 84.75498899999366,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 110.80068900000333,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 23.3970960000006,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 113.47226000000228,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 173.9861830000009,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 366.64703900000313,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 173.80808999999863,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 552.3015139999989,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 1073.542161999998,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 559.7581209999989,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 746.0343509999948,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 184.5662350000057,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 1,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 165.80810100000235,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 5511.542530999999,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 1660.9038440000004,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2586.9356960000005,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 1026.3033349999969,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 819.8300049999962,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 17968.120567000005,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 299.75419500000135,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 237.90735100000165,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4651.937208999996,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 23.04037500001141,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 79.22033499999088,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 74.02085400000215,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 22.591574999998556,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 135.47630700000445,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 125.43105399998603,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 408.39934799999173,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 197.73453499999596,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 186.1707929999975,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 1104.9447060000093,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 576.3141639999958,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 559.0068680000113,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 174.7891879999952,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 173.827105999997,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 2,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 786.5362779999996,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB",
+      "ms": 1704.8712059999962,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 2637.720128999994,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "write",
+      "backend": "PostgreSQL",
+      "ms": 5891.680349000002,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB",
+      "ms": 826.4284990000015,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 18485.593370999995,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-all",
+      "backend": "PostgreSQL",
+      "ms": 1132.7131470000022,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB",
+      "ms": 233.22648299999128,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 4648.874516000011,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-filtered",
+      "backend": "PostgreSQL",
+      "ms": 283.2680839999812,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB",
+      "ms": 83.90573900000891,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 76.43713899998693,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-projected",
+      "backend": "PostgreSQL",
+      "ms": 15.436237999994773,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB",
+      "ms": 126.0358600000036,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 127.42640900000697,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "find-sorted",
+      "backend": "PostgreSQL",
+      "ms": 23.252677999989828,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB",
+      "ms": 180.4540669999842,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 174.21026500000153,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-filtered",
+      "backend": "PostgreSQL",
+      "ms": 416.7797689999861,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB",
+      "ms": 580.1693520000263,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 569.5057830000005,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "update-all",
+      "backend": "PostgreSQL",
+      "ms": 1142.354966999992,
+      "records": 100000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB",
+      "ms": 181.9735159999982,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "MongoDB (Referenzen)",
+      "ms": 771.2622940000147,
+      "records": 25000,
+      "location": "Lokal"
+    },
+    {
+      "bikes": 100000,
+      "repetition": 3,
+      "operation": "delete-filtered",
+      "backend": "PostgreSQL",
+      "ms": 215.111917000002,
+      "records": 25000,
+      "location": "Lokal"
+    }
+  ]
+}
