@@ -17,7 +17,7 @@
   </header>
   <main>
     <section id="inventory">
-      <div class="heading"><div><h1>Fahrräder</h1><p>Bestand und Wartungen in MongoDB</p></div><button id="new-bike" class="primary">Fahrrad anlegen</button></div>
+      <div class="heading"><div><h1>Fahrräder</h1><p>MongoDB-Bestand anzeigen, anlegen, bearbeiten und löschen</p></div><button id="new-bike" class="primary">Fahrrad anlegen</button></div>
       <div class="inventory">
         <section class="panel">
           <div class="panel-head"><h2>Bestand</h2><label>Typ
@@ -44,24 +44,25 @@
       <section class="panel run-panel">
         <form id="benchmark-form">
           <label>Variante<select id="benchmark-mode">
+            <option value="all">Alle verfügbaren Benchmarks</option>
             <option value="crud">CRUD · PostgreSQL und MongoDB</option>
+            <option value="k6-crud">k6 · CRUD-Vergleich</option>
+            <option value="k6-read">k6 · paralleler Detailabruf</option>
             <option value="index">MongoDB · mit und ohne Index</option>
             <option value="aggregation">Aggregation · Stationen</option>
             <option value="validation">MongoDB · JSON Schema</option>
             <option value="referencing">CRUD · eingebettet und referenziert</option>
             <option value="cloud">CRUD · lokal und Cloud</option>
           </select></label>
-          <label>Fahrräder<select id="benchmark-size"><option>10</option><option selected>100</option><option>1000</option><option>100000</option></select></label>
-          <label>Wiederholungen<select id="benchmark-repeats"><option>1</option><option selected>3</option></select></label>
           <button id="run-benchmark" class="primary">Benchmark starten</button>
         </form>
+        <p id="benchmark-profile" class="status"></p>
         <p id="benchmark-status" class="status" role="status"></p>
+        <ul id="benchmark-queue"></ul>
       </section>
       <section class="panel results" id="benchmark-result" hidden>
         <div class="panel-head"><h2>Laufzeiten</h2><button id="download-report">JSON herunterladen</button></div>
-        <div class="table-wrap">
-          <table><thead><tr><th>Fahrräder</th><th>Operation</th><th>Backend oder Modus</th><th>Median (ms)</th></tr></thead><tbody id="benchmark-rows"></tbody></table>
-        </div>
+        <div id="benchmark-tables"></div>
       </section>
     </section>
   </main>

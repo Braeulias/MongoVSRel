@@ -31,9 +31,9 @@ export MONGODB_URI='mongodb://127.0.0.1:27017/bicycle_rental'
 npm run lab
 ```
 
-Öffne [http://127.0.0.1:8080](http://127.0.0.1:8080). Unter **Fahrräder** kannst du den MongoDB-Bestand anzeigen, Fahrräder anlegen, bearbeiten und löschen. Für einen Beispielbestand führe den [MongoDB-Seed](#testdaten-erzeugen-und-prüfen) aus.
+Öffne [http://127.0.0.1:8080](http://127.0.0.1:8080). **Fahrräder** ist die manuelle CRUD-Demo am MongoDB-Bestand. Dort siehst du auch die eingebettete Station und die Wartungen eines Fahrrads. Für einen Beispielbestand führe den [MongoDB-Seed](#testdaten-erzeugen-und-prüfen) aus.
 
-Unter **Benchmarks** wählst du Variante, Größe und Wiederholungen. Die Laufzeiten erscheinen als Tabelle, der JSON-Bericht lässt sich herunterladen. Die k6-Varianten startest du im Terminal. Der Cloud-Vergleich erscheint bei gesetzten Cloud-URLs.
+Unter **Benchmarks** wählst du einen vollständigen Lauf oder **Alle verfügbaren Benchmarks**. Die Standardgrößen und Wiederholungen entsprechen den Terminalbefehlen. k6 muss im `PATH` liegen, für Cloud müssen beide Cloud-URLs gesetzt sein. Der Sammellauf startet die Varianten nacheinander und zeigt die Werte pro Größe und Operation nebeneinander an. Der JSON-Download enthält die vollständigen Berichte.
 
 ## Schritt 3 – CRUD-Laufzeiten vergleichen
 

@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -6,8 +6,10 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { MongoClient, type Filter } from "mongodb";
-import { generateSeed, isBikeCount } from "./generator.js";
+import { benchmarkSettings } from "./benchmark-workload.js";
+import { generateSeed } from "./generator.js";
 import { generateBikeDocuments, type BikeDocument } from "./mongo.js";
 
 class HttpError extends Error {
@@ -21,8 +23,11 @@ const assets = new Map([
   ["/lab.css", ["lab.css", "text/css; charset=utf-8"]],
   ["/lab.js", ["lab.js", "text/javascript; charset=utf-8"]],
 ]);
-const commands = new Map<string, { args: readonly string[]; report: string }>([
+type Command = { args: readonly string[]; report: string; k6Mode?: "crud" | "read" };
+const commands = new Map<string, Command>([
   ["crud", { args: ["--test", "benchmark.test.js"], report: "BENCH_REPORT" }],
+  ["k6-crud", { args: ["k6-benchmark.js"], report: "BENCH_K6_REPORT", k6Mode: "crud" }],
+  ["k6-read", { args: ["k6-benchmark.js"], report: "BENCH_K6_REPORT", k6Mode: "read" }],
   ...["index", "validation", "aggregation"].map((mode) =>
     [mode, { args: ["benchmark-bonus.js", mode], report: "BENCH_BONUS_REPORT" }] as const),
   ...["referencing", "cloud"].map((mode) =>
@@ -65,33 +70,62 @@ function bikeFields(value: Record<string, unknown>) {
   return { modelName: modelName.trim(), bikeType: bikeType as BikeDocument["bikeType"], availableForRent };
 }
 
-type Job = {
-  status: "running" | "done" | "error";
+type Run = {
   mode: string;
-  startedAt: string;
-  report?: unknown;
+  status: "pending" | "running" | "done" | "error" | "skipped";
+  reports?: { main: unknown } | { postgres: unknown; mongo: unknown };
   error?: string;
 };
+type Job = { status: "running" | "done"; mode: string; startedAt: string; runs: Run[] };
 
-async function runBenchmark(job: Job, command: NonNullable<ReturnType<typeof commands.get>>, size: number, repeats: number) {
+async function runBenchmark(command: Command): Promise<NonNullable<Run["reports"]>> {
   const directory = await mkdtemp(join(tmpdir(), "bike-lab-"));
-  const file = join(directory, "report.json");
+  const prefix = join(directory, "report");
   try {
     const args = command.args.map((part) => part.endsWith(".js")
       ? fileURLToPath(new URL(part, import.meta.url)) : part);
     const child = spawn(process.execPath, args, {
-      env: { ...process.env, BENCH_SIZES: String(size), BENCH_REPEATS: String(repeats), [command.report]: file },
-      stdio: ["ignore", "ignore", "pipe"],
+      env: {
+        ...process.env,
+        ...(command.k6Mode ? { BENCH_MODE: command.k6Mode } : {}),
+        [command.report]: command.k6Mode ? prefix : `${prefix}.json`,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
     });
-    let errors = "";
-    child.stderr.on("data", (chunk: Buffer) => { errors = (errors + chunk.toString()).slice(-1800); });
+    let output = "";
+    const tail = (chunk: Buffer) => { output = (output + chunk.toString()).slice(-2400); };
+    child.stdout.on("data", tail);
+    child.stderr.on("data", tail);
     const [code] = await once(child, "close");
-    if (code !== 0) throw new Error(errors.trim() || `Benchmark beendet mit Code ${code}.`);
-    job.report = JSON.parse(await readFile(file, "utf8"));
-    job.status = "done";
+    if (code !== 0) throw new Error(output.trim() || `Benchmark beendet mit Code ${code}.`);
+    const readReport = async (suffix = ""): Promise<unknown> =>
+      JSON.parse(await readFile(`${prefix}${suffix}.json`, "utf8"));
+    if (command.k6Mode === "read") {
+      const [postgres, mongo] = await Promise.all([readReport("-postgres"), readReport("-mongo")]);
+      return { postgres, mongo };
+    }
+    return { main: await readReport() };
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+}
+
+async function runQueue(job: Job) {
+  for (const run of job.runs) {
+    if (run.status === "skipped") continue;
+    const command = commands.get(run.mode);
+    if (!command) continue;
+    run.status = "running";
+    try {
+      run.reports = await runBenchmark(command);
+      run.status = "done";
+    } catch (error) {
+      run.status = "error";
+      run.error = (error instanceof Error ? error.message : String(error))
+        .replace(/(?:mongodb(?:\+srv)?|postgres(?:ql)?):\/\/[^\s"'<>]+/g, "[Verbindungs-URL]");
+    }
+  }
+  job.status = "done";
 }
 
 async function main() {
@@ -100,6 +134,25 @@ async function main() {
   const port = Number(LAB_PORT);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Ungültiger LAB_PORT.");
   const origin = `http://127.0.0.1:${port}`;
+  const settings = benchmarkSettings(process.env);
+  const load = {
+    size: Number(process.env.BENCH_LOAD_SIZE ?? "1000"),
+    vus: Number(process.env.BENCH_LOAD_VUS ?? "20"),
+    duration: process.env.BENCH_LOAD_DURATION ?? "20s",
+  };
+  const hasK6 = await promisify(execFile)("k6", ["version"], { timeout: 5000 }).then(() => true, () => false);
+  const missing = (mode: string, command: Command) => {
+    if (!["index", "validation"].includes(mode) && !DATABASE_URL) return "DATABASE_URL fehlt.";
+    if (command.k6Mode && !hasK6) return "k6 fehlt im PATH.";
+    if (mode === "cloud" && !(CLOUD_DATABASE_URL && CLOUD_MONGODB_URI)) {
+      return "CLOUD_DATABASE_URL und CLOUD_MONGODB_URI fehlen.";
+    }
+    return undefined;
+  };
+  const unavailable = Object.fromEntries([...commands].flatMap(([mode, command]) => {
+    const reason = missing(mode, command);
+    return reason ? [[mode, reason]] : [];
+  })) as Record<string, string>;
   const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 5_000 });
   let task: Promise<void> | undefined;
   let job: Job | null = null;
@@ -168,28 +221,22 @@ async function main() {
       }
 
       if (url.pathname === "/api/benchmark" && method === "GET") {
-        return json(response, 200, { job, postgres: Boolean(DATABASE_URL),
-          cloud: Boolean(DATABASE_URL && CLOUD_DATABASE_URL && CLOUD_MONGODB_URI) });
+        return json(response, 200, { job, unavailable, settings, load });
       }
       if (url.pathname === "/api/benchmark" && method === "POST") {
-        const { mode, size, repeats } = await readJson(request);
-        const command = typeof mode === "string" ? commands.get(mode) : undefined;
-        if (!command || typeof mode !== "string" || typeof size !== "number" || !isBikeCount(size)
-            || (repeats !== 1 && repeats !== 3)) throw new HttpError(400, "Ungültige Benchmark-Parameter.");
-        if (["crud", "aggregation", "referencing", "cloud"].includes(mode) && !DATABASE_URL) {
-          throw new HttpError(400, "Setze DATABASE_URL für diese Variante.");
+        const { mode } = await readJson(request);
+        if (typeof mode !== "string" || (mode !== "all" && !commands.has(mode))) {
+          throw new HttpError(400, "Unbekannte Benchmark-Variante.");
         }
-        if (mode === "cloud" && !(CLOUD_DATABASE_URL && CLOUD_MONGODB_URI)) {
-          throw new HttpError(400, "Für diese Variante fehlen die Cloud-Verbindungen.");
-        }
+        if (mode !== "all" && unavailable[mode]) throw new HttpError(400, unavailable[mode]);
         if (task) throw new HttpError(409, "Ein Benchmark läuft bereits.");
-        const running: Job = { status: "running", mode, startedAt: new Date().toISOString() };
+        const modes = mode === "all" ? [...commands.keys()] : [mode];
+        const runs: Run[] = modes.map((entry) => unavailable[entry]
+          ? { mode: entry, status: "skipped", error: unavailable[entry] }
+          : { mode: entry, status: "pending" });
+        const running: Job = { status: "running", mode, startedAt: new Date().toISOString(), runs };
         job = running;
-        task = runBenchmark(running, command, size, repeats).catch((error: unknown) => {
-          running.status = "error";
-          running.error = (error instanceof Error ? error.message : String(error))
-            .replace(/(?:mongodb(?:\+srv)?|postgres(?:ql)?):\/\/[^\s"'<>]+/g, "[Verbindungs-URL]");
-        }).finally(() => { task = undefined; });
+        task = runQueue(running).finally(() => { task = undefined; });
         return json(response, 202, job);
       }
       throw new HttpError(404, "Seite nicht gefunden.");
